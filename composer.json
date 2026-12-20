@@ -1,0 +1,29 @@
+{
+  "name": "webmotionlab/laravel",
+  "description": "Blade disclosure and Livewire preferences",
+  "license": "MIT",
+  "require": {
+    "php": "^8.3",
+    "illuminate/support": "^13.0",
+    "livewire/livewire": "^4.0"
+  },
+  "require-dev": {
+    "orchestra/testbench": "^11",
+    "phpunit/phpunit": "^12"
+  },
+  "autoload": {
+    "psr-4": {
+      "WebMotionLab\\": "src/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "WebMotionLab\\Provider"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "phpunit tests"
+  }
+}
