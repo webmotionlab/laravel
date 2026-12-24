@@ -20,7 +20,7 @@ Laravel discovers WebMotionLab\Provider. If discovery is disabled, register that
 
 The required label becomes the summary. Place content in the default slot. Attributes pass through to details. Omit open for a collapsed view. Enter and Space toggle without JavaScript.
 
-The form binds digest on submit, accepts daily, weekly or off, validates server-side and announces feedback in a status region. Success stores lab.digest for the session and dispatches digest-updated with a digest payload. It does not update an account or send mail. Keep one form per page to avoid competing edits. Preserve the select ID, error association and keyboard focus when customizing. Test server round trips with your own layout and screen reader.
+The form binds digest on submit, accepts daily, weekly or off, validates server-side and announces feedback in a status region. Success stores lab.digest for the session and dispatches digest-updated with a digest payload. If that key already holds a value the form does not offer, the form starts at weekly. It does not update an account or send mail. Keep one form per page to avoid competing edits. Preserve the select ID, error association and keyboard focus when customizing. Test server round trips with your own layout and screen reader.
 
 ## Verify and update
 
