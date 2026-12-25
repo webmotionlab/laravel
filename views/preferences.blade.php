@@ -10,7 +10,7 @@
     <button x-ref="submit" type="submit">Save preference</button>
     <span role="status" id="feedback-{{ $this->getId() }}">
         @error('digest') {{ $message }} @else
-            @if(session()->has('lab.digest')) Saved for this session · {{ session('lab.digest') }} @endif
+            @if($saved) Saved for this session · {{ $saved }} @endif
         @enderror
     </span>
 </form>
