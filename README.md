@@ -29,3 +29,7 @@ The locked development environment requires PHP 8.4.1 or later. Consumer depende
 Check out a reviewed revision and run `composer update webmotionlab/laravel` in the consumer. This is a source preview. Keep the consumer lockfile under version control.
 
 [Catalog](https://github.com/webmotionlab/catalog) · [Release notes](CHANGELOG.md) · [Support and contributions](CONTRIBUTING.md) · [MIT](LICENSE)
+
+## Seat estimates
+
+Use `<x-lab::quantity label="Seats" name="seats" max="20" />` for a native integer input. Validate submitted values on the server. Use `<livewire:lab-estimate />` for a separate, server-validated example that accepts 1–20 seats at €12 each and announces the last estimate. It does not place an order.

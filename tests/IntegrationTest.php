@@ -33,4 +33,17 @@ final class IntegrationTest extends TestCase
             ->assertDispatched('digest-updated', digest: 'daily')->assertSee('Saved for this session');
         Livewire::test('lab-preferences')->assertSet('digest', 'daily');
     }
+
+    public function test_quantity_and_estimate(): void
+    {
+        $html = Blade::render('<x-lab::quantity label="Seats" name="count" max="20" />');
+        $this->assertStringContainsString('name="count"', $html);
+        $this->assertStringContainsString('max="20"', $html);
+        Livewire::test('lab-estimate')->assertSee('Seats at €12 each')
+            ->set('quantity', '4')->call('calculate')->assertSee('Last estimate · €48')
+            ->set('quantity', '21')->call('calculate')->assertHasErrors('quantity')
+            ->assertDontSee('Last estimate')
+            ->set('quantity', '1.2')->call('calculate')->assertHasErrors('quantity')
+            ->set('quantity', '20')->call('calculate')->assertHasNoErrors()->assertSee('Last estimate · €240');
+    }
 }

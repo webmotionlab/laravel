@@ -11,5 +11,6 @@ final class Provider extends ServiceProvider
     {
         $this->loadViewsFrom(__DIR__.'/../views', 'lab');
         Livewire::component('lab-preferences', Preferences::class);
+        Livewire::component('lab-estimate', Estimate::class);
     }
 }
